@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const githubPages = process.env.GITHUB_PAGES === "true";
-const repoPath = "/Adhavan-Portfolio-GitHubTemplate";
+const repoName =
+  process.env.GITHUB_REPOSITORY?.split("/")[1] ??
+  "Adhavan-Portfolio-GitHubTemplate";
+const repoPath = `/${repoName}`;
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
