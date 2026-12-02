@@ -816,7 +816,7 @@ textarea {
   }
 
   .connect {
-    padding: 5vh 0 5% 10vw;
+    padding: 5vh 0 15vw 10vw;
     font-size: 1.5em;
   }
 
@@ -829,13 +829,14 @@ textarea {
   }
 
   .connect h2 {
-    margin-top: 3em;
-    margin-bottom: -0.5em;
+    margin-top: 2em;
+    margin-bottom: 0;
     font-size: 1.25em;
   }
 
   .form {
     width: 90vw;
+    margin-top: 1em;
   }
 
   .form label {
@@ -853,7 +854,7 @@ textarea {
   .form button {
     width: 35vw;
     height: 10vw;
-    margin-top: 45px;
+    margin-top: 10px;
     padding: 0;
     font-size: 0.7em;
   }
