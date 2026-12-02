@@ -17,7 +17,7 @@ export const navigation = [
 ] as const;
 
 export const about =
-  "I'm Adhavan, a Full Stack Developer based in Chennai, India. I build modern web applications with .NET, Angular and Microsoft Azure, and I enjoy turning complex requirements into interfaces that feel simple to use.";
+  "I'm Adhavan, a Full Stack Developer from Chennai, India. I build modern web applications with .NET, Angular and Microsoft Azure, turning complex requirements into interfaces that feel simple.";
 
 export const skillGroups = [
   {
