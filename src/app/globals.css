@@ -284,6 +284,8 @@ textarea {
   flex-wrap: wrap;
   justify-content: space-around;
   padding-left: 4%;
+  /* Keep the rotating artwork clear of longer skill rows. */
+  padding-right: 28vw;
   z-index: 1000;
 }
 
