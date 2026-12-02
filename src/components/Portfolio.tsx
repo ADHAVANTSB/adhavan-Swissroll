@@ -1,13 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  navigation,
-  profile,
-  type Project,
-} from "@/content/site";
-import { Chrome } from "@/components/Chrome";
-import { Close, ProjectGlyphIcon } from "@/components/Icons";
+import { navigation } from "@/content/site";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { Skills } from "@/components/sections/Skills";
@@ -19,12 +13,8 @@ const LAST_INDEX = navigation.length - 1;
 
 export function Portfolio() {
   const scrollerRef = useRef<HTMLElement>(null);
-  const progressRef = useRef<HTMLSpanElement>(null);
-  const projectDialogRef = useRef<HTMLDialogElement>(null);
   const activeRef = useRef(0);
-
   const [active, setActive] = useState(0);
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const goTo = useCallback(
     (index: number, behavior: ScrollBehavior = "smooth") => {
@@ -35,9 +25,7 @@ export function Portfolio() {
       const reduceMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       ).matches;
-      const scrollBehavior = reduceMotion ? "auto" : behavior;
-      const phone = window.matchMedia("(max-width: 699px)").matches;
-      // Rotated mode scrolls along clientHeight; the rail's width is only 100vh.
+      const phone = window.matchMedia("(max-width: 600px)").matches;
       const step = phone ? scroller.clientWidth : scroller.clientHeight;
 
       activeRef.current = next;
@@ -50,12 +38,12 @@ export function Portfolio() {
       if (phone) {
         scroller.scrollTo({
           left: next * step,
-          behavior: scrollBehavior,
+          behavior: reduceMotion ? "auto" : behavior,
         });
       } else {
         scroller.scrollTo({
           top: next * step,
-          behavior: scrollBehavior,
+          behavior: reduceMotion ? "auto" : behavior,
         });
       }
     },
@@ -66,29 +54,14 @@ export function Portfolio() {
     const scroller = scrollerRef.current;
     if (!scroller) return;
 
-    const isPhone = () => window.matchMedia("(max-width: 699px)").matches;
+    const isPhone = () => window.matchMedia("(max-width: 600px)").matches;
 
-    const updateProgress = () => {
-      const phone = isPhone();
-      const max = phone
-        ? scroller.scrollWidth - scroller.clientWidth
-        : scroller.scrollHeight - scroller.clientHeight;
-      const offset = phone ? scroller.scrollLeft : scroller.scrollTop;
-
-      if (progressRef.current) {
-        progressRef.current.style.transform = `scaleX(${
-          max > 0 ? Math.min(offset / max, 1) : 0
-        })`;
-      }
-    };
-
-    const initialHash = window.location.hash.replace("#", "");
-    const initialIndex = navigation.findIndex((item) => item.id === initialHash);
-    if (initialIndex > 0) {
+    const initialIndex = navigation.findIndex(
+      (item) => item.id === window.location.hash.replace("#", ""),
+    );
+    if (initialIndex >= 0) {
       requestAnimationFrame(() => goTo(initialIndex, "auto"));
     }
-
-    updateProgress();
 
     let ticking = false;
     const onScroll = () => {
@@ -96,8 +69,6 @@ export function Portfolio() {
       ticking = true;
       requestAnimationFrame(() => {
         ticking = false;
-        updateProgress();
-
         const phone = isPhone();
         const size = phone ? scroller.clientWidth : scroller.clientHeight;
         const offset = phone ? scroller.scrollLeft : scroller.scrollTop;
@@ -119,14 +90,11 @@ export function Portfolio() {
     };
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (document.querySelector("dialog[open]")) return;
       if (event.ctrlKey || event.metaKey || event.altKey) return;
 
       const target = event.target as HTMLElement | null;
       if (
-        target?.closest(
-          "input, textarea, select, [contenteditable='true']",
-        )
+        target?.closest("input, textarea, select, [contenteditable='true']")
       ) {
         return;
       }
@@ -140,13 +108,13 @@ export function Portfolio() {
 
       if (event.key === "Home") {
         event.preventDefault();
-        goTo(0);
+        goTo(0, behavior);
         return;
       }
 
       if (event.key === "End") {
         event.preventDefault();
-        goTo(LAST_INDEX);
+        goTo(LAST_INDEX, behavior);
         return;
       }
 
@@ -175,8 +143,9 @@ export function Portfolio() {
     };
 
     const onHashChange = () => {
-      const hash = window.location.hash.replace("#", "");
-      const index = navigation.findIndex((item) => item.id === hash);
+      const index = navigation.findIndex(
+        (item) => item.id === window.location.hash.replace("#", ""),
+      );
       if (index >= 0) goTo(index);
     };
 
@@ -192,7 +161,6 @@ export function Portfolio() {
           scroller.scrollLeft = 0;
           scroller.scrollTop = activeRef.current * scroller.clientHeight;
         }
-        updateProgress();
       });
     };
 
@@ -210,16 +178,23 @@ export function Portfolio() {
     };
   }, [goTo]);
 
-  useEffect(() => {
-    const dialog = projectDialogRef.current;
-    if (selectedProject && dialog && !dialog.open) {
-      dialog.showModal();
-    }
-  }, [selectedProject]);
-
   return (
     <div className="site">
-      <Chrome active={active} onNavigate={goTo} progressRef={progressRef} />
+      <nav className="section-nav" aria-label="Portfolio sections">
+        {navigation.map((item, index) => (
+          <a
+            key={item.id}
+            href={`#${item.id}`}
+            aria-current={active === index ? "true" : undefined}
+            onClick={(event) => {
+              event.preventDefault();
+              goTo(index);
+            }}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
 
       <main
         id="main"
@@ -229,97 +204,14 @@ export function Portfolio() {
         aria-label="Adhavan T S B — portfolio"
       >
         <div className="track">
-          <Hero onNavigate={goTo} isActive={active === 0} />
-          <About isActive={active === 1} />
-          <Skills isActive={active === 2} />
-          <Work onOpen={setSelectedProject} isActive={active === 3} />
-          <Experience isActive={active === 4} />
-          <Connect onNavigate={goTo} isActive={active === 5} />
+          <Hero />
+          <About />
+          <Skills />
+          <Work />
+          <Experience />
+          <Connect />
         </div>
       </main>
-
-      {selectedProject ? (
-        <dialog
-          ref={projectDialogRef}
-          className="project-dialog"
-          aria-labelledby="project-dialog-title"
-          aria-describedby="project-overview"
-          onClose={() => setSelectedProject(null)}
-          onClick={(event) => {
-            if (event.target === event.currentTarget) {
-              projectDialogRef.current?.close();
-            }
-          }}
-        >
-          <article className="project-modal">
-            <header className="project-modal-head">
-              <p className="modal-eyebrow">
-                {selectedProject.number} · {selectedProject.category}
-                {selectedProject.active ? (
-                  <span className="project-badge">Active</span>
-                ) : null}
-              </p>
-              <button
-                type="button"
-                className="modal-close"
-                onClick={() => projectDialogRef.current?.close()}
-                aria-label="Close project details"
-              >
-                <Close />
-              </button>
-              <h2 id="project-dialog-title">{selectedProject.title}</h2>
-              <ProjectGlyphIcon
-                glyph={selectedProject.glyph}
-                className="modal-glyph"
-              />
-            </header>
-
-            <div className="project-modal-body">
-              <p className="modal-overview" id="project-overview">
-                {selectedProject.overview}
-              </p>
-
-              <div className="modal-columns">
-                <section>
-                  <h3>What I worked on</h3>
-                  <ul className="modal-list">
-                    {selectedProject.contributions.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </section>
-
-                <section>
-                  <h3>Stack</h3>
-                  <ul className="stack-chips">
-                    {selectedProject.stack.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </section>
-              </div>
-            </div>
-
-            <footer className="project-modal-foot">
-              <a
-                className="submit-button"
-                href={`mailto:${profile.email}?subject=${encodeURIComponent(
-                  `Let's talk about ${selectedProject.title}`,
-                )}`}
-              >
-                Talk about this project
-              </a>
-              <button
-                type="button"
-                className="modal-back"
-                onClick={() => projectDialogRef.current?.close()}
-              >
-                Back to work
-              </button>
-            </footer>
-          </article>
-        </dialog>
-      ) : null}
     </div>
   );
 }

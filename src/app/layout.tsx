@@ -27,7 +27,7 @@ const montserrat = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ??
-      "https://adhavantsb.github.io/Adhavan-Portfolio-GitHubTemplate/",
+      "https://adhavantsb.github.io/adhavan-Swissroll/",
   ),
   title: "Adhavan T S B — Full Stack Developer",
   description:

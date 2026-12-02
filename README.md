@@ -1,98 +1,84 @@
 # Adhavan T S B — Portfolio
 
-A six-panel, horizontally scrolling portfolio for Adhavan T S B, built with
-Next.js 16, React 19, TypeScript and hand-written CSS.
+A six-panel horizontal portfolio for Adhavan T S B, built with Next.js 16,
+React 19, TypeScript and hand-written CSS.
 
-The interaction model is inspired by [NextFolio](https://github.com/adithyapaib/nextfolio):
-one full-viewport panel per topic, horizontal movement instead of a long
-vertical page, a large single accent colour and flat vector illustration.
-The layout, copy, illustrations, components and code in this repository are
-original to this project. No assets, fonts or personal content from the
-reference are used.
-
-## Run locally
-
-```bash
-npm install
-npm run dev
-```
-
-Open http://localhost:3000.
-
-Production check:
-
-```bash
-npm run build
-npm run start
-```
-
-The contact form and the "Talk about this project" action open the visitor's
-mail client. There is no form backend and no third-party tracking.
+The visual language follows the original NextFolio design by Adithya Pai B:
+a rotated native scroll rail, full-viewport panels, one royal-blue accent,
+large geometric display type, flat vector illustrations and CSS-built
+decorative circles that continue across panel boundaries.
 
 ## Structure
 
 ```text
 src/
   app/
-    layout.tsx        metadata, local fonts, skip link
-    page.tsx          server page + Person JSON-LD
-    globals.css       design system, panels, responsive rules
+    layout.tsx        metadata, self-hosted fonts, skip link
+    page.tsx          static page plus Person JSON-LD
+    globals.css       reference-faithful layout, panels and responsive rules
     icon.svg          favicon
   components/
-    Portfolio.tsx     scroll controller, keyboard, hash routing, project dialog
-    Chrome.tsx        header, section HUD, progress rail, full-screen menu
-    Art.tsx           original inline SVG illustrations
-    Icons.tsx         interface and project icons
-    SectionHeading.tsx
+    Portfolio.tsx     scroll, hash, keyboard and active-section handling
+    Icons.tsx         inline Bootstrap Icons
+    art/              original NextFolio SVGs as typed React components
     sections/         Hero, About, Skills, Work, Experience, Connect
   content/
-    site.ts           single source of truth for all portfolio content
+    site.ts           single source of truth for portfolio content
 public/
+  img/goals.svg       original About illustration
   Adhavan_TSB_Resume.pdf
   licenses/           Jost and Montserrat OFL licences
+  THIRD_PARTY_NOTICES.md
 ```
 
 ## Interaction
 
-- **Wheel / trackpad** — the desktop rail is a rotated native scroll
-  container, so wheel and trackpad input move continuously and can stop
-  between panels. CSS proximity snapping aligns a panel only when the
-  scroll ends near it; there is no per-gesture jump or cooldown.
-- **Touch** — native horizontal scrolling with CSS scroll snapping on phones.
-  Panels whose content is taller than a short phone screen scroll vertically.
-- **Keyboard** — Arrow keys, Page Up/Down, Home and End. Space advances when
-  focus is not on an interactive element. Escape closes the menu or project
-  dialog.
-- **Navigation** — header links, section ticks in the bottom HUD, the
-  full-screen mobile menu, and deep links (`/#work`, `/#connect`) all move to
-  the same panels.
-- **Reduced motion** — reveals, the cursor blink and the rotating pixel
-  ornament are disabled or paused when the OS asks for reduced motion.
+- Desktop and laptop use a rotated native scroll rail. Wheel and trackpad
+  input move continuously; proximity snapping aligns a panel only when the
+  gesture ends near it. There is no slideshow logic, autoplay or next/previous
+  control.
+- Phones use a native horizontal touch rail. Panels with content taller than
+  the viewport scroll vertically inside the panel.
+- Keyboard: Arrow keys, Page Up/Down, Home, End and Space. A skip link and
+  focus-visible section navigation provide keyboard access.
+- Deep links work for every section (`/#work`, `/#connect`).
+- Reduced motion stops the rotating artwork and cursor blink.
 
-## Content and placeholders
+## Content
 
-All content lives in `src/content/site.ts`. The résumé is served from
-`public/Adhavan_TSB_Resume.pdf`; replace that file to update downloads.
+All personal content lives in `src/content/site.ts`. The resume download is
+`public/Adhavan_TSB_Resume.pdf`.
 
-The project descriptions intentionally contain no invented metrics, dates or
-outcomes. E-Commerce Website and IoT Child Tracker only have the short
-descriptions available in the existing portfolio; add verified details before
-publishing them as case studies. Only `aval-speak-listen-do` has a confirmed
-public repository URL, so project dialogs do not show unverified links.
-
-Community figures (900+ children reached, 450+ volunteers, 25+ initiatives)
-are carried over from the existing portfolio and should be confirmed with
-Bhumi Chennai before a public launch.
+The contact form composes an email in the visitor's mail client; there is no
+form backend or tracking. Project and volunteering content is limited to
+verified information from the existing portfolio. Confirm any new claims
+before publishing.
 
 ## Assets and licences
 
-- Jost and Montserrat are self-hosted variable fonts under the SIL Open Font
-  License; the licence files are in `public/licenses/`.
-- Illustrations are original SVG drawings built in `src/components/Art.tsx`.
-- No photographs or stock imagery are used.
+- The code and illustrations from
+  [adithyapaib/nextfolio](https://github.com/adithyapaib/nextfolio) are used
+  under the MIT licence. The required notice is in
+  `public/THIRD_PARTY_NOTICES.md`.
+- Jost and Montserrat are self-hosted under the SIL Open Font License. Their
+  licence files are in `public/licenses/`.
+- The original repository's Adam display font is marked all rights reserved
+  and is not redistributed. Jost is used as the licensed display substitute.
+- No photographs, stock imagery or generated artwork are used.
+
+## Local commands
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run start
+```
 
 ## Deployment
 
-The project is a standard static Next.js build and can be deployed to Vercel
-or any host that serves a Next.js application. Set the production domain in
-`src/app/layout.tsx` (`metadataBase` and Open Graph URL) if one is available.
+GitHub Pages deploys automatically from `main` through
+`.github/workflows/deploy.yml`. Set `GITHUB_PAGES=true` for a static export;
+`basePath` is derived from `GITHUB_REPOSITORY`.
+
+Production URL: https://adhavantsb.github.io/adhavan-Swissroll/

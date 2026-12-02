@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical:
       process.env.NEXT_PUBLIC_SITE_URL ??
-      "https://adhavantsb.github.io/Adhavan-Portfolio-GitHubTemplate/",
+      "https://adhavantsb.github.io/adhavan-Swissroll/",
   },
 };
 

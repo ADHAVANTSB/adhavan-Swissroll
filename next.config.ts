@@ -2,8 +2,7 @@ import type { NextConfig } from "next";
 
 const githubPages = process.env.GITHUB_PAGES === "true";
 const repoName =
-  process.env.GITHUB_REPOSITORY?.split("/")[1] ??
-  "Adhavan-Portfolio-GitHubTemplate";
+  process.env.GITHUB_REPOSITORY?.split("/")[1] ?? "adhavan-Swissroll";
 const repoPath = `/${repoName}`;
 
 const nextConfig: NextConfig = {
