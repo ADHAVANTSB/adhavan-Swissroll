@@ -283,7 +283,7 @@ textarea {
   flex-direction: column;
   flex-wrap: wrap;
   justify-content: space-around;
-  padding-left: 8%;
+  padding-left: 4%;
   z-index: 1000;
 }
 
@@ -355,7 +355,7 @@ textarea {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0 8% 0 8%;
+  padding-left: 4%;
   z-index: 1000;
 }
 
@@ -368,8 +368,8 @@ textarea {
 .work-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(26px, 4vh, 44px) clamp(40px, 7vw, 96px);
-  max-width: 1240px;
+  gap: clamp(26px, 4vh, 44px) clamp(32px, 4vw, 64px);
+  max-width: 66vw;
 }
 
 .work-item h2 {
@@ -399,7 +399,7 @@ textarea {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0 8%;
+  padding-left: 4%;
   z-index: 1000;
 }
 
@@ -412,8 +412,8 @@ textarea {
 .experience-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(30px, 6vw, 90px);
-  max-width: 1240px;
+  gap: clamp(30px, 4vw, 64px);
+  max-width: 66vw;
 }
 
 .experience-item h2 {
@@ -629,7 +629,7 @@ textarea {
 @media (max-width: 1023px) {
   .work,
   .experience {
-    padding: 0 6%;
+    padding-left: 4%;
   }
 
   .work .h1,
@@ -639,7 +639,9 @@ textarea {
 
   .work-grid,
   .experience-list {
-    gap: 26px 40px;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    max-width: 66vw;
   }
 
   .work-item h2,
@@ -713,9 +715,9 @@ textarea {
 
   .about {
     align-items: flex-start;
-    align-content: center;
-    padding-top: 8vh;
-    padding-bottom: 7vh;
+    align-content: flex-start;
+    padding-top: 9vh;
+    padding-bottom: 0;
   }
 
   .about .section {
@@ -724,11 +726,12 @@ textarea {
 
   .about h1 {
     font-size: 2.5em;
-    margin-bottom: 0.5em;
+    margin-bottom: 0;
   }
 
   .about .img {
     width: 100%;
+    margin-top: 13.4vh;
     margin-left: 0;
     display: flex;
     justify-content: center;
@@ -741,13 +744,13 @@ textarea {
 
   .about p {
     width: 90%;
-    margin-top: 0.8em;
-    margin-bottom: 2em;
+    margin-top: 18vh;
+    margin-bottom: 0;
     font-size: 1.25em;
   }
 
   .skills {
-    padding: 3vh 3% 5vh;
+    padding: 3vh 0 5vh 1.5%;
     justify-content: flex-start;
     gap: 0.2em;
   }
@@ -781,7 +784,7 @@ textarea {
   .work,
   .experience {
     justify-content: flex-start;
-    padding: 8vh 6% 6vh;
+    padding: 8vh 6vw 6vh;
   }
 
   .work .h1,
@@ -793,7 +796,8 @@ textarea {
   .work-grid,
   .experience-list {
     grid-template-columns: 1fr;
-    gap: 1.5em;
+    gap: 1em;
+    max-width: none;
   }
 
   .work-item h2,
@@ -825,7 +829,8 @@ textarea {
   }
 
   .connect h2 {
-    margin-top: 1.5em;
+    margin-top: 3em;
+    margin-bottom: -0.5em;
     font-size: 1.25em;
   }
 
@@ -848,6 +853,7 @@ textarea {
   .form button {
     width: 35vw;
     height: 10vw;
+    margin-top: 45px;
     padding: 0;
     font-size: 0.7em;
   }
